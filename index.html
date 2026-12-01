@@ -58,7 +58,7 @@
     grid-template-columns:minmax(0,1fr) 240px;
     gap:64px;
     align-items:start;
-    padding:40px 0 64px;
+    padding:40px 0 80px;
   }
   h1{
     font-family:var(--display);
@@ -85,17 +85,14 @@
     font-size:15px;font-weight:500;text-decoration:none;
     background:var(--ink);color:var(--bg);
   }
-  .btn.ghost{background:rgba(243,244,246,.85);color:var(--ink);box-shadow:inset 0 0 0 1px var(--rule)}
-  .btn.ghost:hover{box-shadow:inset 0 0 0 1px var(--ink)}
   .btn svg{width:16px;height:16px;flex:none}
-  .hint{font-size:13.5px;color:var(--muted);margin-top:44px;max-width:44ch;display:none}
-  .js .hint{display:block}
 
   .photo{
     display:block;width:100%;aspect-ratio:1/1;object-fit:cover;
     object-position:50% 30%;   /* raise or lower the 30% to move the face inside the circle */
     border-radius:50%;background:var(--rule);
   }
+  .portrait{margin-top:56px}
 
   /* ---------- Sections ---------- */
   main section{padding:72px 0;border-top:1px solid var(--rule)}
@@ -183,10 +180,9 @@
     body{font-size:16px}
     .top{justify-content:flex-start;gap:18px;font-size:14px;padding:18px 0;flex-wrap:wrap}
     .hero-grid{grid-template-columns:1fr;gap:28px;padding:28px 0 48px}
-    .hero-grid .portrait{order:-1;width:112px}
+    .hero-grid .portrait{order:-1;width:112px;margin-top:0}
     h1 .ko{font-size:19px;margin-top:12px}
     .tagline{font-size:19px;margin-top:22px}
-    .hint{margin-top:32px}
     main section{padding:52px 0}
     h2{font-size:26px;margin-bottom:24px}
     .lede{font-size:17px}
@@ -203,7 +199,7 @@
 
   @media print{
     body{background:#fff;font-size:12pt}
-    .gel,.top,.hint,.thumb{display:none}
+    .gel,.top,.thumb{display:none}
     .hero{border:none}
     .hero-grid{padding:0 0 24px;grid-template-columns:1fr 110px}
     main section{padding:20px 0;break-inside:avoid}
@@ -234,9 +230,7 @@
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.75" y="3.25" width="12.5" height="9.5" rx="2"/><path d="m2.5 4.5 5.5 4 5.5-4"/></svg>
             pyoon820@gmail.com
           </a>
-          <a class="btn ghost" href="https://github.com/hello820820" target="_blank" rel="noopener">GitHub</a>
         </div>
-        <p class="hint" id="hint">The dot grid behind this page works like the gel inside a tactile sensor. Move your cursor across it to press in.</p>
       </div>
       <div class="portrait">
         <!-- Put profile.jpg next to this file. Falls back to profile.png if the jpg is missing. -->
@@ -265,7 +259,7 @@
       </div>
       <div class="area">
         <h3>Embodied AI</h3>
-        <p>Connecting grounded perception to action, from VLA models to agent-based robot manipulation.</p>
+        <p>Connecting grounded perception to action, from VLA models to robot manipulation guided by touch.</p>
       </div>
       <div class="area">
         <h3>Efficient multimodal models</h3>
@@ -277,7 +271,7 @@
   <section id="news">
     <h2>News</h2>
     <ul class="news">
-      <li><time datetime="2026-10">2026.10</time><span>Joined the CVML Lab at KAIST as a research intern, working on agent-based robot manipulation.</span></li>
+      <li><time datetime="2026-10">2026.10</time><span>Joined the CVML Lab at KAIST as a research intern.</span></li>
       <li><time datetime="2026-09">2026.09</time><span>Research internship at the Visual Computing Lab, Seoul National University.</span></li>
       <li><time datetime="2026-07">2026.07</time><span><a href="https://arxiv.org/abs/2607.00302" target="_blank" rel="noopener">SPLASH</a> was accepted to ECCV 2026.</span></li>
       <li><time datetime="2026-07">2026.07</time><span>Research internship at the Machine Perception and Reasoning Lab, Seoul National University.</span></li>
@@ -346,7 +340,7 @@
           <h3>Research Intern<span class="tag-now">Current</span></h3>
           <div class="org">Computer Vision &amp; Machine Learning Lab, KAIST</div>
           <div class="meta">Advisor: Prof. Hyunjung Shim</div>
-          <p>Participating in research on agent-based robot manipulation, building on prior work in tactile-grounded multimodal models.</p>
+          <p>Research on robot manipulation, building on prior work in tactile-grounded multimodal models.</p>
         </div>
       </li>
       <li>
@@ -416,16 +410,12 @@
    markers spread out and shear with motion, and the three LED colours
    show up around the contact, as they do in a real sensor image. */
 (() => {
-  document.documentElement.classList.add('js');
   const hero = document.querySelector('.hero');
   const canvas = hero.querySelector('.gel');
   const ctx = canvas.getContext && canvas.getContext('2d');
   if (!ctx) return;
 
-  const touchOnly = matchMedia('(hover: none)').matches;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const hint = document.getElementById('hint');
-  if (touchOnly && hint) hint.textContent = 'The dot grid behind this page works like the gel inside a tactile sensor. Touch and drag to press in.';
 
   const PITCH = 24, SIGMA = 66, BASE_R = 1.6;
   const INK = '28,34,51';
